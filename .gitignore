@@ -1,5 +1,6 @@
 # build artifacts (верхний уровень, собирается из src/)
 /ratepatch
+/pico120-*.zip
 *.o
 *.log
 *.tmp

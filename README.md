@@ -43,8 +43,16 @@ rule-файл конфигурации дисплея.
 
 ## Установка
 
-Нужен root (KernelSU) и включённый модуль. Соберите `ratepatch` (см. ниже) или
-возьмите готовый из `module/bin/ratepatch`.
+### Через KernelSU (обычный модуль)
+
+1. Скачать `pico120-v1.1.zip` со страницы [Releases](https://github.com/vibesnow23/pico120/releases).
+2. KernelSU → Модули → «Установить из хранилища» → выбрать zip.
+3. Перезагрузить устройство (модуль поднимется сам).
+
+`customize.sh` при установке проверит устройство, создаст `/data/adb/pico120`
+и сохранит стоковый rule-файл именно твоей прошивки.
+
+### Через adb (без перезагрузки)
 
 ```sh
 adb push module /data/local/tmp/
@@ -52,8 +60,6 @@ adb push tools/install.sh /data/local/tmp/install_pico120.sh
 adb shell su -c "sh /data/local/tmp/install_pico120.sh /data/local/tmp/module"
 ```
 
-Скрипт создаст `/data/adb/modules/pico120`, сохранит текущий rule-файл как
-`rule_stock.txt` (если его ещё нет), положит пресеты и запустит демон.
 После этого:
 
 ```
@@ -62,6 +68,11 @@ KernelSU → Модули → PICO 4 Ultra 120 Hz → Открыть
 
 В WebUI: режим `120 Гц` / `Сток`, тайминги `7.0/2.6` / `9.25/3.47`, пин GPU
 `599` / `545` / `не трогать`, лог демона, живой статус.
+
+Кнопка **«Действие»** в KernelSU переключает `120 Гц ↔ Сток` без WebUI.
+
+Обновления: в `module.prop` прописан `updateJson`, KernelSU сам увидит новые
+релизы из этого репозитория.
 
 ## Переключение режимов — асимметричное
 
@@ -102,8 +113,10 @@ $NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android21-clang \
 ## Структура
 
 ```
-module/                 готовый KSU-модуль
+module/                 готовый KSU-модуль (корень установочного zip)
   module.prop
+  customize.sh          проверка устройства и первичная настройка при установке
+  action.sh             кнопка «Действие»: 120 ↔ Сток
   service.sh            автостарт при загрузке
   service.d.sh          резервный автостарт (KernelSU service.d)
   uninstall.sh          возврат стока при удалении
@@ -113,8 +126,12 @@ module/                 готовый KSU-модуль
   preset/*.txt          rule-файлы: 120, wide, сток
   webroot/index.html    WebUI
 src/ratepatch.c         исходник патчера
-tools/install.sh        установщик на устройстве
+tools/install.sh        установщик на устройстве (adb)
+tools/package.ps1       сборка zip (Windows)
+tools/package.sh        сборка zip (Linux/macOS)
 tools/build-ratepatch.sh
+update.json             манифест обновлений для KernelSU
+CHANGELOG.md
 docs/REVERSE-ENGINEERING.md   заметки по реверсу и экспериментам
 ```
 
