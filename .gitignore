@@ -1,0 +1,14 @@
+# build artifacts (верхний уровень, собирается из src/)
+/ratepatch
+*.o
+*.log
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editors
+.vscode/
+.idea/

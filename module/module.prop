@@ -1,0 +1,6 @@
+id=pico120
+name=PICO 4 Ultra 120 Hz (experimental)
+version=v1.0
+versionCode=1
+author=power
+description=Экспериментальные 120 Гц: RAM-патч компоновщика (A-D) + rule-файл в /data. Ничего в /system не пишется. Режимы и пресеты меняются в WebUI модуля.
