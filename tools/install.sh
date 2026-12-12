@@ -5,7 +5,11 @@
 #   adb shell su -c "sh /data/local/tmp/install_pico120.sh"
 set -u
 
-SRC=/data/local/tmp/pico120_mod
+SRC=${1:-/data/local/tmp/pico120_mod}
+# если adb push положил каталог внутрь (…/pico120_mod/module)
+if [ ! -f "$SRC/module.prop" ] && [ -f "$SRC/module/module.prop" ]; then
+  SRC="$SRC/module"
+fi
 DST=/data/adb/modules/pico120
 DATA=/data/adb/pico120
 RULE=/data/misc/user/0/etc/pxrconfig/rule/PXRDisplayRuleValueFile.txt

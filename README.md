@@ -47,9 +47,9 @@ rule-файл конфигурации дисплея.
 возьмите готовый из `module/bin/ratepatch`.
 
 ```sh
-adb push module /data/local/tmp/pico120_mod
+adb push module /data/local/tmp/
 adb push tools/install.sh /data/local/tmp/install_pico120.sh
-adb shell su -c "sh /data/local/tmp/install_pico120.sh"
+adb shell su -c "sh /data/local/tmp/install_pico120.sh /data/local/tmp/module"
 ```
 
 Скрипт создаст `/data/adb/modules/pico120`, сохранит текущий rule-файл как
